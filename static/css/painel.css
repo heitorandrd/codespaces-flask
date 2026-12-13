@@ -1,0 +1,320 @@
+/* Painel do usuário, gráfico vs. metas, linha do tempo fotográfica, perfil e ajustes do menu.
+   Complementa base.css e style.css (reaproveita .card, .btn, .badge, .form-linha etc.). */
+
+/* ---------- Menu: página atual e saudação ---------- */
+.site-header nav a.ativo {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Blocos do painel ---------- */
+.titulo-bloco {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.bloco-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.rotulo-mini {
+  font-size: 12px;
+  color: #666666;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid #b9cfc9;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--verde-escuro);
+  background: #ffffff;
+}
+
+.id-usuario {
+  font-family: monospace;
+  font-size: 12px;
+  color: #555555;
+}
+
+/* ---------- Foto do formulário de medição ---------- */
+.avatar-img.previa-corpo {
+  width: 72px;
+  height: 96px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ---------- Filtros do gráfico ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #eef3f1;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.filtro {
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  color: #333333;
+}
+
+.filtro:hover {
+  background: #dce8e4;
+}
+
+.filtro.ativo {
+  background: var(--verde-escuro);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ---------- Gráfico e metas lado a lado ---------- */
+.painel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.grafico-caixa,
+.metas-caixa {
+  border: 1px solid #e1e8e6;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.grafico-wrap {
+  position: relative;
+  height: 320px;
+}
+
+.metas-caixa h3 {
+  font-size: 15px;
+  color: var(--verde-escuro);
+  margin-bottom: 10px;
+}
+
+.form-meta {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e1e8e6;
+}
+
+.form-meta input,
+.form-meta select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #c8d4d0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.form-meta .btn {
+  margin-top: 4px;
+}
+
+.lista-metas {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.meta-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.meta-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.meta-corpo {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.meta-detalhe {
+  font-size: 12px;
+  color: #666666;
+}
+
+.meta-concluida .meta-corpo strong {
+  text-decoration: line-through;
+  color: #777777;
+}
+
+.progresso {
+  height: 8px;
+  background: #e6ecea;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progresso-barra {
+  height: 100%;
+  background: #2f9e6f;
+  border-radius: 999px;
+}
+
+.meta-remover {
+  border: none;
+  background: transparent;
+  color: #a33a3a;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* ---------- Linha do tempo fotográfica ---------- */
+.barra-timeline {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.barra-timeline input,
+.barra-timeline select {
+  padding: 8px 10px;
+  border: 1px solid #c8d4d0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.foto-card {
+  border: 1px solid #e1e8e6;
+  border-radius: 8px;
+  padding: 10px;
+  background: #ffffff;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: 13px;
+}
+
+.foto-card[hidden] {
+  display: none;
+}
+
+.foto-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eef3f1;
+}
+
+.foto-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0 2px;
+}
+
+.foto-card .badge {
+  padding: 3px 12px;
+}
+
+.foto-data {
+  font-size: 12px;
+  color: #555555;
+}
+
+.foto-obs {
+  color: #555555;
+  font-style: italic;
+}
+
+/* ---------- Perfil e gestão da conta ---------- */
+.perfil-resumo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #e5f3ec;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0 16px;
+}
+
+.perfil-resumo > div {
+  display: grid;
+}
+
+.resumo-email {
+  font-size: 12px;
+  color: #555555;
+}
+
+.resumo-desde {
+  margin-left: auto;
+  font-size: 12px;
+  color: #444444;
+}
+
+.campo-leitura {
+  background: #eaf0fb;
+  color: #444444;
+}
+
+.acoes-conta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.acoes-conta .btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .painel-grid {
+    grid-template-columns: 1fr;
+  }
+  .barra-timeline {
+    grid-template-columns: 1fr;
+  }
+  .resumo-desde {
+    margin-left: 0;
+  }
+  .acoes-conta {
+    flex-direction: column;
+  }
+}

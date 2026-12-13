@@ -1,10 +1,10 @@
-/* Validações de interface das telas de login, cadastro, edição e painel admin.
+/* Validações de interface das telas de login, cadastro, painel, perfil e painel admin.
    O script é carregado em todas as páginas (base.html) e só age onde encontra os elementos. */
 (function () {
   'use strict';
 
-  var TIPOS_FOTO = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
-  var TAMANHO_MAX_FOTO = 2 * 1024 * 1024; // 2 MB, o mesmo limite do servidor
+  var TIPOS_FOTO = ['image/png', 'image/jpeg', 'image/webp'];
+  var TAMANHO_MAX_FOTO = 5 * 1024 * 1024; // 5 MB, o mesmo limite do servidor
 
   function mostrarMensagem(id, texto, tipo) {
     var alvo = document.querySelector('[data-msg-de="' + id + '"]');
@@ -109,12 +109,11 @@
     });
   }
 
-  /* 5. Foto de perfil: valida tipo, tamanho e conteúdo e mostra a pré-visualização */
+  /* 5. Foto da medição: valida tipo, tamanho e conteúdo e mostra a pré-visualização */
   function tipoPelosBytes(bytes) {
     function comeca(lista) { return lista.every(function (valor, i) { return bytes[i] === valor; }); }
     if (comeca([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) { return true; }   // PNG
     if (comeca([0xFF, 0xD8, 0xFF])) { return true; }                                 // JPG
-    if (comeca([0x47, 0x49, 0x46, 0x38])) { return true; }                           // GIF
     if (comeca([0x52, 0x49, 0x46, 0x46]) && bytes[8] === 0x57 && bytes[9] === 0x45) { return true; } // WEBP
     return false;
   }
@@ -122,12 +121,12 @@
   function iniciarFoto() {
     document.querySelectorAll('input[type="file"][data-preview]').forEach(function (entrada) {
       var previa = document.getElementById(entrada.dataset.preview);
-      var original = previa.src;
+      var original = previa ? previa.src : '';
 
       function rejeitar(erro) {
         entrada.setCustomValidity(erro);
         entrada.value = '';
-        previa.src = original;
+        if (previa) { previa.src = original; }
         mostrarMensagem(entrada.id, erro, 'erro');
       }
 
@@ -135,16 +134,16 @@
         var arquivo = entrada.files[0];
         entrada.setCustomValidity('');
         if (!arquivo) {
-          previa.src = original;
-          mostrarMensagem(entrada.id, 'PNG, JPG, GIF ou WEBP, até 2 MB.', '');
+          if (previa) { previa.src = original; }
+          mostrarMensagem(entrada.id, 'JPG, JPEG, PNG ou WEBP, até 5 MB.', '');
           return;
         }
         if (TIPOS_FOTO.indexOf(arquivo.type) === -1) {
-          rejeitar('Escolha uma imagem PNG, JPG, GIF ou WEBP.');
+          rejeitar('Escolha uma imagem JPG, JPEG, PNG ou WEBP.');
           return;
         }
         if (arquivo.size > TAMANHO_MAX_FOTO) {
-          rejeitar('A foto deve ter no máximo 2 MB.');
+          rejeitar('A foto deve ter no máximo 5 MB.');
           return;
         }
         // confere o conteúdo real do arquivo (o tipo acima vem só da extensão do nome)
@@ -154,7 +153,7 @@
             rejeitar('Esse arquivo não é uma imagem válida.');
             return;
           }
-          previa.src = URL.createObjectURL(arquivo);
+          if (previa) { previa.src = URL.createObjectURL(arquivo); }
           mostrarMensagem(entrada.id, arquivo.name, 'ok');
         };
         leitor.readAsArrayBuffer(arquivo.slice(0, 12));

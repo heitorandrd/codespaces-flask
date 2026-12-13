@@ -4,32 +4,32 @@
 {% block container_extra %}container-largo{% endblock %}
 
 {% block content %}
-<section class="stats" aria-label="Estatísticas do sistema">
-  <div class="stat"><strong>{{ estatisticas.total }}</strong><span>Cadastros</span></div>
+<section class="stats" aria-label="Indicadores do sistema">
+  <div class="stat"><strong>{{ estatisticas.total }}</strong><span>Total de usuários</span></div>
   <div class="stat"><strong>{{ estatisticas.ativos }}</strong><span>Ativos</span></div>
-  <div class="stat"><strong>{{ estatisticas.excluidos }}</strong><span>Excluídos</span></div>
-  <div class="stat"><strong>{{ estatisticas.admins }}</strong><span>Admins</span></div>
-  <div class="stat"><strong>{{ estatisticas.comuns }}</strong><span>Comuns</span></div>
+  <div class="stat"><strong>{{ estatisticas.inativos }}</strong><span>Desativados</span></div>
+  <div class="stat"><strong>{{ estatisticas.admins }}</strong><span>Administradores</span></div>
   <div class="stat"><strong>{{ estatisticas.hoje }}</strong><span>Novos hoje</span></div>
+  <div class="stat"><strong>{{ estatisticas.registros }}</strong><span>Registros de medidas</span></div>
 </section>
 
 <section class="card">
   <div class="admin-topo">
-    <h2>Painel administrativo: gestão de usuários</h2>
-    <a class="btn btn-sm" href="{{ url_for('admin_novo_usuario') }}">+ Novo usuário</a>
+    <h2>Gestão de Usuários (Firebase Firestore)</h2>
+    <a class="btn btn-sm" href="{{ url_for('admin.novo_usuario') }}">Adicionar Novo Usuário</a>
   </div>
 
   <label for="busca-usuarios" class="sr-only">Buscar usuário</label>
-  <input type="search" id="busca-usuarios" class="busca" placeholder="Buscar por nome, e-mail, função ou status" autocomplete="off">
+  <input type="search" id="busca-usuarios" class="busca" placeholder="Buscar por nome, e-mail, perfil ou status" autocomplete="off">
 
   <div class="tabela-wrap">
     <table class="tabela" id="tabela-usuarios">
       <thead>
         <tr>
-          <th>ID</th>
+          <th>ID / E-mail</th>
           <th>Nome</th>
-          <th>E-mail</th>
-          <th>Função</th>
+          <th>Idade / Sexo</th>
+          <th>Perfil</th>
           <th>Status</th>
           <th>Cadastro</th>
           <th>Ações</th>
@@ -37,29 +37,32 @@
       </thead>
       <tbody>
         {% for u in usuarios %}
-        <tr class="{% if u.excluido %}linha-excluida{% endif %}"
-            data-busca="{{ u.id }} {{ u.nome }} {{ u.email }} {{ funcoes[u.funcao] }} {{ 'excluído' if u.excluido else 'ativo' }}">
-          <td>{{ u.id }}</td>
-          <td>
-            <div class="usuario-celula">
-              <img class="avatar-mini" src="{{ foto_url(u) }}" alt="">
-              <span>{{ u.nome }}</span>
-            </div>
-          </td>
-          <td>{{ u.email }}</td>
-          <td><span class="badge {% if u.funcao == 'admin' %}badge-admin{% else %}badge-comum{% endif %}">{{ funcoes[u.funcao] }}</span></td>
-          <td><span class="badge {% if u.excluido %}badge-obesidade{% else %}badge-normal{% endif %}">{% if u.excluido %}Excluído{% else %}Ativo{% endif %}</span></td>
+        <tr class="{% if not u.ativo %}linha-excluida{% endif %}"
+            data-busca="{{ u.user_id }} {{ u.nome }} {{ u.email }} {{ u.role }} {{ 'ativo' if u.ativo else 'desativado' }}">
+          <td><span class="id-usuario">{{ u.user_id }}</span><br>{{ u.email }}</td>
+          <td>{{ u.nome }}</td>
+          <td>{{ u.idade }} / {{ 'M' if u.sexo == 1 else 'F' }}</td>
+          <td><span class="badge {% if u.role == 'admin' %}badge-admin{% else %}badge-comum{% endif %}">{{ u.role }}</span></td>
+          <td><span class="badge {% if u.ativo %}badge-normal{% else %}badge-obesidade{% endif %}">{% if u.ativo %}Ativo{% else %}Desativado{% endif %}</span></td>
           <td>{{ u.data_cadastro|data_br }}</td>
           <td>
             <div class="acoes-linha">
-              <a class="btn btn-sm btn-secundario" href="{{ url_for('admin_editar_usuario', uid=u.id) }}">Editar</a>
-              {% if u.excluido %}
-              <form action="{{ url_for('admin_reativar_usuario', uid=u.id) }}" method="post" data-confirmar="Reativar a conta de {{ u.nome }}?">
-                <button type="submit" class="btn btn-sm">Reativar</button>
+              <form action="{{ url_for('admin.alterar_role', user_id=u.user_id) }}" method="post"
+                    data-confirmar="Tornar {{ u.nome }} {{ 'usuário comum' if u.role == 'admin' else 'administrador' }}?">
+                <input type="hidden" name="role" value="{{ 'user' if u.role == 'admin' else 'admin' }}">
+                <button type="submit" class="btn btn-sm btn-secundario">Alterar Perfil</button>
+              </form>
+              {% if u.ativo %}
+              <form action="{{ url_for('admin.alterar_ativo', user_id=u.user_id) }}" method="post"
+                    data-confirmar="Desativar a conta de {{ u.nome }}? Ela poderá ser reativada depois.">
+                <input type="hidden" name="ativo" value="0">
+                <button type="submit" class="btn btn-sm btn-perigo">Desativar</button>
               </form>
               {% else %}
-              <form action="{{ url_for('admin_excluir_usuario', uid=u.id) }}" method="post" data-confirmar="Excluir a conta de {{ u.nome }}? Ela poderá ser reativada depois.">
-                <button type="submit" class="btn btn-sm btn-perigo">Excluir</button>
+              <form action="{{ url_for('admin.alterar_ativo', user_id=u.user_id) }}" method="post"
+                    data-confirmar="Reativar a conta de {{ u.nome }}?">
+                <input type="hidden" name="ativo" value="1">
+                <button type="submit" class="btn btn-sm">Ativar</button>
               </form>
               {% endif %}
             </div>

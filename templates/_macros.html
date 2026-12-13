@@ -27,14 +27,15 @@
 </div>
 {% endmacro %}
 
-{# Campo de foto com pré-visualização e validação de tipo e tamanho (feita em auth.js) #}
-{% macro campo_foto(usuario=None) %}
-<label for="foto">Foto de perfil (opcional)</label>
+{# Campo da foto corporal com pré-visualização e validação de tipo e tamanho (feita em auth.js) #}
+{% macro campo_foto(id='foto', rotulo='Foto Corporal da Medição', obrigatorio=True) %}
+<label for="{{ id }}">{{ rotulo }}{% if obrigatorio %} *{% endif %}</label>
 <div class="foto-linha">
-  <img class="avatar-img" id="previa-foto" src="{% if usuario %}{{ foto_url(usuario) }}{% else %}{{ url_for('static', filename='images/default_avatar.png') }}{% endif %}" alt="Pré-visualização da foto">
+  <img class="avatar-img previa-corpo" id="previa-{{ id }}" src="{{ url_for('static', filename='images/default_avatar.png') }}" alt="Pré-visualização da foto">
   <div class="foto-campo">
-    <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/gif,image/webp" data-preview="previa-foto">
-    <small class="msg-campo" data-msg-de="foto">PNG, JPG, GIF ou WEBP, até 2 MB.</small>
+    <input type="file" id="{{ id }}" name="foto" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+           data-preview="previa-{{ id }}" {% if obrigatorio %}required{% endif %}>
+    <small class="msg-campo" data-msg-de="{{ id }}">JPG, JPEG, PNG ou WEBP, até 5 MB.</small>
   </div>
 </div>
 {% endmacro %}

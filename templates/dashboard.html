@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import campo_foto %}
+
+{% block title %}Meu Painel - Portal Saúde &amp; Bem-Estar{% endblock %}
+{% block container_extra %}container-largo{% endblock %}
+
+{% block content %}
+{# ===== Bloco 1: registro unificado (medição + foto) ===== #}
+<section class="card" id="registro">
+  <h2 class="titulo-bloco">Bloco 1: Registrar Nova Medição e Foto Corporal</h2>
+  <p class="descricao">Os cálculos de IMC e Percentual de Gordura (Deurenberg) são processados automaticamente pelo servidor, com a altura ({{ usuario.altura }} m), a idade ({{ usuario.idade }} anos) e o sexo ({{ sexos[usuario.sexo] }}) do seu <a href="{{ url_for('user.perfil') }}">Perfil</a>.</p>
+
+  {% if erro_medicao %}
+  <div class="alerta alerta-erro" role="alert">{{ erro_medicao }}</div>
+  {% endif %}
+
+  <form action="{{ url_for('user.novo_historico') }}" method="post" enctype="multipart/form-data">
+    <div class="form-linha">
+      <div>
+        <label for="peso">Peso Atual (kg) *</label>
+        <input type="number" id="peso" name="peso" step="any" min="20" max="500" placeholder="70.5" value="{{ form.peso }}" required>
+
+        <label for="periodicidade">Periodicidade *</label>
+        <select id="periodicidade" name="periodicidade" required>
+          {% for chave, rotulo in periodicidades.items() %}
+          <option value="{{ chave }}" {% if form.periodicidade == chave %}selected{% endif %}>{{ rotulo }}</option>
+          {% endfor %}
+        </select>
+        <small class="dica-campo">Diário, Semanal, Quinzenal ou Mensal</small>
+      </div>
+      <div>
+        {{ campo_foto() }}
+        <small class="dica-campo">Salva em: static/uploads/evolucao/{{ usuario.user_id }}/&lt;id do registro&gt;.jpg</small>
+
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" rows="3" maxlength="300" placeholder="Ex.: medição em jejum pela manhã">{{ form.observacoes }}</textarea>
+      </div>
+    </div>
+    <button type="submit" class="btn">Salvar Medição e Foto</button>
+  </form>
+</section>
+
+{# ===== Bloco 2: gráfico evolutivo vs. metas ===== #}
+<section class="card" id="evolucao">
+  <div class="bloco-topo">
+    <div>
+      <h2 class="titulo-bloco">Bloco 2: Gráfico de Evolução Corporal Cruzado com Metas</h2>
+      <p class="descricao">Acompanhe a variação de peso e gordura corporal em relação aos seus objetivos cadastrados.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar por periodicidade">
+      <button type="button" class="filtro ativo" data-filtro="todos">Todos</button>
+      {% for chave, rotulo in periodicidades.items() %}
+      <button type="button" class="filtro" data-filtro="{{ chave }}">{{ rotulo }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="painel-grid">
+    <div class="grafico-caixa">
+      <div class="grafico-wrap"><canvas id="grafico-evolucao" aria-label="Gráfico de evolução de peso e percentual de gordura" role="img"></canvas></div>
+      <p class="dica-campo" id="grafico-vazio" hidden>Nenhuma medição nesta periodicidade ainda. Registre uma medição para ver o gráfico.</p>
+    </div>
+
+    <aside class="metas-caixa" id="metas">
+      <h3>Minhas Metas de Saúde</h3>
+
+      <form action="{{ url_for('user.nova_meta') }}" method="post" class="form-meta">
+        <input type="text" name="titulo" placeholder="Nova meta..." minlength="3" maxlength="120" required aria-label="Título da meta">
+        <div class="form-linha">
+          <select name="tipo" aria-label="Tipo da meta">
+            {% for chave, rotulo in tipos_meta.items() %}
+            <option value="{{ chave }}">{{ rotulo }}</option>
+            {% endfor %}
+          </select>
+          <input type="number" name="valor_alvo" step="any" min="1" placeholder="Valor alvo" required aria-label="Valor alvo">
+        </div>
+        <label for="prazo-meta" class="rotulo-mini">Prazo (opcional)</label>
+        <input type="date" id="prazo-meta" name="prazo">
+        <button type="submit" class="btn btn-sm">+ Adicionar</button>
+      </form>
+
+      {% if metas %}
+      <ul class="lista-metas">
+        {% for meta in metas %}
+        <li class="meta-item {% if meta.concluida %}meta-concluida{% endif %}">
+          <form action="{{ url_for('user.alternar_meta', meta_id=meta.meta_id) }}" method="post" class="meta-check">
+            <input type="checkbox" data-auto-enviar {% if meta.concluida %}checked{% endif %} aria-label="Marcar meta como concluída">
+          </form>
+          <div class="meta-corpo">
+            <strong>{{ meta.titulo }}</strong>
+            <span class="meta-detalhe">Alvo: {{ meta.valor_alvo }} {{ 'kg' if meta.tipo == 'peso' else '%' }}{% if meta.prazo %} · até {{ (meta.prazo ~ ' 00:00:00')|data_br(false) }}{% endif %}</span>
+            <div class="progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ meta.progresso|round|int }}">
+              <div class="progresso-barra" style="width: {{ meta.progresso }}%;"></div>
+            </div>
+            <span class="meta-detalhe">{{ meta.progresso|round|int }}% concluído</span>
+          </div>
+          <form action="{{ url_for('user.excluir_meta', meta_id=meta.meta_id) }}" method="post" data-confirmar="Remover esta meta?">
+            <button type="submit" class="meta-remover" aria-label="Remover meta">&times;</button>
+          </form>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="dica-campo">Você ainda não tem metas. Cadastre a primeira acima.</p>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{# ===== Bloco 3: linha do tempo fotográfica ===== #}
+<section class="card" id="timeline">
+  <h2 class="titulo-bloco">Bloco 3: Linha do Tempo Fotográfica (Vinculada às Medições)</h2>
+  <p class="descricao">Compare sua evolução visual cronológica junto às métricas biométricas registradas em cada data.</p>
+
+  <div class="barra-timeline">
+    <input type="search" id="busca-timeline" placeholder="Buscar por data ou observação" autocomplete="off" aria-label="Buscar na linha do tempo">
+    <select id="ordem-timeline" aria-label="Ordenar">
+      <option value="recentes">Ordenar: Mais recentes</option>
+      <option value="antigos">Ordenar: Mais antigos</option>
+    </select>
+    <select id="periodo-timeline" aria-label="Filtrar por periodicidade">
+      <option value="todas">Periodicidade: Todas</option>
+      {% for chave, rotulo in periodicidades.items() %}
+      <option value="{{ chave }}">{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  {% if registros %}
+  <div class="timeline-grid" id="timeline-grid">
+    {% for item in registros %}
+    <article class="foto-card" data-data="{{ item.data_registro }}" data-periodicidade="{{ item.periodicidade }}"
+             data-busca="{{ item.data_registro|data_br(false) }} {{ item.data_registro[:10] }} {{ item.observacoes }}">
+      <img src="{{ url_for('static', filename=item.url_foto) }}" alt="Foto da medição de {{ item.data_registro|data_br(false) }}"
+           loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/default_avatar.png') }}'">
+      <div class="foto-card-topo">
+        <span class="badge badge-normal">{{ periodicidades.get(item.periodicidade, item.periodicidade) }}</span>
+        <span class="foto-data">{{ item.data_registro|data_br(false) }}</span>
+      </div>
+      <p><strong>Peso:</strong> {{ item.peso }} kg</p>
+      <p><strong>IMC:</strong> {{ item.imc }} ({{ item.classificacao_imc }})</p>
+      <p><strong>% Gordura:</strong> {{ item.percentual_gordura }}% ({{ item.classificacao_gordura }})</p>
+      {% if item.observacoes %}<p class="foto-obs">{{ item.observacoes }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="dica-campo" id="timeline-vazio" hidden>Nenhum registro encontrado para esse filtro.</p>
+  {% else %}
+  <p class="dica-campo">Nenhuma medição registrada ainda. Use o Bloco 1 para registrar a primeira, com foto.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="dados-grafico" type="application/json">{{ dados_grafico|tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  /* Metas: o checkbox envia o formulário na hora */
+  document.querySelectorAll('[data-auto-enviar]').forEach(function (caixa) {
+    caixa.addEventListener('change', function () { caixa.form.submit(); });
+  });
+
+  /* Linha do tempo: busca, ordenação e filtro por periodicidade (feitos no navegador) */
+  (function () {
+    var grade = document.getElementById('timeline-grid');
+    if (!grade) { return; }
+    var cartoes = Array.prototype.slice.call(grade.children);
+    var busca = document.getElementById('busca-timeline');
+    var ordem = document.getElementById('ordem-timeline');
+    var periodo = document.getElementById('periodo-timeline');
+    var vazio = document.getElementById('timeline-vazio');
+
+    function atualizar() {
+      var termo = busca.value.trim().toLowerCase();
+      var visiveis = 0;
+      cartoes.sort(function (a, b) {
+        var diferenca = a.dataset.data < b.dataset.data ? -1 : (a.dataset.data > b.dataset.data ? 1 : 0);
+        return ordem.value === 'antigos' ? diferenca : -diferenca;
+      });
+      cartoes.forEach(function (cartao) {
+        var combina = (periodo.value === 'todas' || cartao.dataset.periodicidade === periodo.value) &&
+                      cartao.dataset.busca.toLowerCase().indexOf(termo) !== -1;
+        cartao.hidden = !combina;
+        if (combina) { visiveis++; }
+        grade.appendChild(cartao);
+      });
+      vazio.hidden = visiveis !== 0;
+    }
+
+    busca.addEventListener('input', atualizar);
+    ordem.addEventListener('change', atualizar);
+    periodo.addEventListener('change', atualizar);
+  })();
+</script>
+{% endblock %}

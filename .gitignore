@@ -1,9 +1,15 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 .env
 .DS_Store
 
-# dados locais (contém hashes de senha) e fotos enviadas pelos usuários
-data/
-static/uploads/
+# credenciais do Firebase (nunca versionar)
+firebase-credentials.json
+*firebase-adminsdk*.json
+serviceAccountKey.json
+
+# fotos enviadas pelos usuários (a pasta é mantida pelo .gitkeep)
+static/uploads/evolucao/*
+!static/uploads/evolucao/.gitkeep

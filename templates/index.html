@@ -5,157 +5,107 @@
 {% block content %}
 <section class="hero">
   <div class="hero-texto">
-    <h1>Bem-vindo ao Portal Saúde &amp; Bem-Estar</h1>
-    <p>Acompanhe sua saúde, calcule seu IMC e cuide melhor de você todos os dias.</p>
+    <h1>Acompanhe sua saúde e evolução corporal</h1>
+    <p>Ferramentas simples para monitorar seu bem-estar: IMC, percentual de gordura, metas e fotos da sua evolução.</p>
   </div>
   <img class="hero-img" src="{{ url_for('static', filename='617.jpg') }}" alt="Plano alimentar com frutas e legumes">
 </section>
 
-<section class="card" id="sobre">
-  <div class="sobre-grid">
-    <div class="sobre-texto">
-      <h2>Sobre o Portal</h2>
-      <p class="descricao">O Portal Saúde &amp; Bem-Estar reúne em um só lugar ferramentas para você acompanhar sua saúde: calculadora de IMC com estimativa de gordura corporal, cálculo de gasto calórico, perfil com metas e recomendações de hábitos.</p>
-      <h3 class="sub-titulo">Nossa Missão</h3>
-      <p class="descricao">Promover saúde e qualidade de vida por meio de ferramentas simples e acessíveis que ajudam as pessoas a acompanhar seus indicadores corporais e adotar hábitos mais saudáveis.</p>
+<section class="card" id="calculadora">
+  <h2>Calculadora Rápida</h2>
+  <p class="descricao">Calcule seu IMC e seu percentual de gordura em segundos. O resultado aparece na tela e não é guardado.</p>
+
+  <form action="{{ url_for('public.calcular') }}#resultado" method="post">
+    <div class="form-linha">
+      <div>
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" name="peso" step="any" min="20" max="500" placeholder="70" value="{{ campos.peso }}" required>
+      </div>
+      <div>
+        <label for="altura">Altura (m)</label>
+        <input type="number" id="altura" name="altura" step="any" min="0.5" placeholder="1.75" value="{{ campos.altura }}" required>
+      </div>
     </div>
-    <img class="sobre-img" src="{{ url_for('static', filename='images/nutricao.png') }}" alt="Ilustração sobre nutrição" onerror="this.style.display='none'">
-  </div>
+    <div class="form-linha">
+      <div>
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" name="idade" min="1" max="120" placeholder="30" value="{{ campos.idade }}" required>
+      </div>
+      <div>
+        <label for="sexo">Sexo</label>
+        <select id="sexo" name="sexo">
+          {% for valor, rotulo in sexos.items() %}
+          <option value="{{ valor }}" {% if campos.sexo == valor|string %}selected{% endif %}>{{ rotulo }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-largo">Calcular IMC e Gordura</button>
+  </form>
 </section>
 
-<section class="card">
-  <h2>Nossa Equipe</h2>
-  <div class="equipe">
-    {% for membro in equipe %}
-    <div class="membro">
-      <div class="avatar">{{ membro.nome[0]|upper }}</div>
-      <strong>{{ membro.nome }}</strong>
-      <span>{{ membro.papel }}</span>
-    </div>
-    {% endfor %}
-  </div>
-</section>
+<div id="resultado">
+  {% if erro %}
+  <div class="alerta alerta-erro" role="alert">{{ erro }}</div>
+  {% endif %}
+  {% if resultado %}
+  {% include '_resultado_calculo.html' %}
+  {% endif %}
+</div>
 
 <section class="card">
-  <h2>Recursos Oferecidos</h2>
-
+  <h2>O que você encontra no portal</h2>
   <div class="recurso">
     <div class="recurso-icone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9.5a4.5 4.5 0 0 1 9 0"/><path d="M12 9.5l2-2.5"/></svg>
     </div>
     <div>
-      <h3>Calculadora de IMC</h3>
-      <p>Calcula o Índice de Massa Corporal a partir do peso e da altura informados, exibindo a classificação e o peso ideal para ajudar o usuário a acompanhar sua saúde.</p>
+      <h3>Cálculos Científicos</h3>
+      <p>IMC com a classificação da OMS, peso ideal e percentual de gordura pela fórmula de Deurenberg.</p>
     </div>
   </div>
-
-  <div class="recurso">
-    <div class="recurso-icone">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.8 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.2-4.8.2 1.6.9 2.6 2 3.1-.3-3.5.2-6 1.3-8.8z"/></svg>
-    </div>
-    <div>
-      <h3>Gasto Calórico</h3>
-      <p>Estima quantas calorias o corpo gasta em repouso e ao longo do dia, de acordo com sexo, idade, peso, altura e nível de atividade física, com o resultado na própria página.</p>
-    </div>
-  </div>
-
-  <div class="recurso">
-    <div class="recurso-icone">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-    </div>
-    <div>
-      <h3>Perfil e Interesses</h3>
-      <p>Depois de entrar, o usuário preenche um formulário com seus dados, objetivo e interesses. Tudo aparece em Perfil até clicar em Sair.</p>
-    </div>
-  </div>
-
   <div class="recurso">
     <div class="recurso-icone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
     </div>
     <div>
-      <h3>Acompanhamento de Metas</h3>
-      <p>Lista os objetivos de saúde do usuário, incentivando hábitos como atividade física regular e alimentação balanceada.</p>
+      <h3>Histórico &amp; Metas Personalizadas</h3>
+      <p>Registre medições diárias, semanais, quinzenais ou mensais e compare a sua evolução com os objetivos que você definiu.</p>
     </div>
   </div>
-</section>
-
-<div class="grid-2" id="ferramentas">
-  <section class="card">
-    <h2>Gasto Calórico</h2>
-    <p class="descricao">Descubra quantas calorias seu corpo gasta em repouso e por dia.</p>
-    <form action="{{ url_for('index') }}#resultado-calorias" method="get">
-      <label for="cal_sexo">Sexo</label>
-      <select id="cal_sexo" name="cal_sexo">
-        <option value="masculino" {% if cal.sexo == 'masculino' %}selected{% endif %}>Masculino</option>
-        <option value="feminino" {% if cal.sexo == 'feminino' %}selected{% endif %}>Feminino</option>
-      </select>
-
-      <label for="cal_idade">Idade</label>
-      <input type="number" id="cal_idade" name="cal_idade" min="15" max="120" value="{{ cal.idade }}" required>
-
-      <label for="cal_peso">Peso (kg)</label>
-      <input type="number" id="cal_peso" name="cal_peso" step="any" min="20" value="{{ cal.peso }}" required>
-
-      <label for="cal_altura">Altura (m)</label>
-      <input type="number" id="cal_altura" name="cal_altura" step="any" min="0.5" value="{{ cal.altura }}" required>
-
-      <label for="cal_atividade">Nível de atividade física</label>
-      <select id="cal_atividade" name="cal_atividade">
-        {% for chave, item in atividades.items() %}
-        <option value="{{ chave }}" {% if cal.atividade == chave %}selected{% endif %}>{{ item[0] }}</option>
-        {% endfor %}
-      </select>
-
-      <button type="submit" class="btn">Calcular</button>
-    </form>
-
-    {% if calorias %}
-    <div class="resultado-cal" id="resultado-calorias">
-      {% if calorias.erro %}
-      <p class="msg-erro">{{ calorias.erro }}</p>
-      {% else %}
-      <p class="rotulo-pequeno">Gasto em repouso (TMB)</p>
-      <p class="valor-grande">{{ calorias.tmb }} <span class="unidade">kcal/dia</span></p>
-
-      <p class="rotulo-pequeno">Gasto total diário</p>
-      <p class="valor-medio">{{ calorias.gasto_total }} <span class="unidade">kcal/dia</span></p>
-      <p class="dados">{{ calorias.atividade }} (fator {{ calorias.fator }})</p>
-
-      <div class="metas-cal">
-        <div class="linha-cal"><span>Para emagrecer</span><strong>{{ calorias.emagrecer }} kcal</strong></div>
-        <div class="linha-cal"><span>Para manter o peso</span><strong>{{ calorias.gasto_total }} kcal</strong></div>
-        <div class="linha-cal"><span>Para ganhar massa</span><strong>{{ calorias.ganhar }} kcal</strong></div>
-      </div>
-
-      <p class="nota">Estimativa pela fórmula de Mifflin-St Jeor. Para emagrecer, o cálculo reduz cerca de 500 kcal, sem ficar abaixo do gasto em repouso. Não substitui a avaliação de um nutricionista.</p>
-      {% endif %}
+  <div class="recurso">
+    <div class="recurso-icone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     </div>
-    {% endif %}
-  </section>
+    <div>
+      <h3>Evolução Fotográfica</h3>
+      <p>Guarde uma foto em cada medição e veja a sua transformação em uma linha do tempo, junto com peso, IMC e % de gordura.</p>
+    </div>
+  </div>
+  {% if not usuario_logado %}
+  <div class="acoes-linha">
+    <a class="btn" href="{{ url_for('auth.register') }}">Criar minha conta</a>
+    <a class="btn btn-secundario" href="{{ url_for('auth.login') }}">Já tenho conta</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
 
-  <section class="card">
-    <h2>Calculadora de IMC</h2>
-    <p class="descricao">Descubra seu Índice de Massa Corporal em segundos.</p>
-    <form action="{{ url_for('imc_form') }}" method="get">
-      <label for="peso">Peso (kg)</label>
-      <input type="number" id="peso" name="peso" step="any" min="1" required>
+{% block scripts %}
+{% if resultado %}
+<script>
+  document.querySelectorAll('.marcador').forEach(function (marcador) {
+    marcador.style.left = marcador.dataset.posicao + '%';
+  });
 
-      <label for="altura">Altura (m)</label>
-      <input type="number" id="altura" name="altura" step="any" min="0.5" required>
-
-      <label for="sexo">Sexo</label>
-      <select id="sexo" name="sexo">
-        <option value="masculino">Masculino</option>
-        <option value="feminino">Feminino</option>
-        <option value="outro">Outro</option>
-      </select>
-
-      <label for="idade">Idade</label>
-      <input type="number" id="idade" name="idade" min="1" max="120" required>
-
-      <button type="submit" class="btn">Ir para a Calculadora</button>
-    </form>
-  </section>
-</div>
+  document.querySelectorAll('.help').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      var alvo = document.getElementById(botao.dataset.alvo);
+      if (alvo) {
+        alvo.hidden = !alvo.hidden;
+      }
+    });
+  });
+</script>
+{% endif %}
 {% endblock %}

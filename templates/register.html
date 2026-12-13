@@ -1,48 +1,64 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import campo_senha, campo_foto %}
+{% from '_macros.html' import campo_senha %}
 
 {% block title %}{% if modo_admin %}Novo usuário{% else %}Criar conta{% endif %} - Portal Saúde &amp; Bem-Estar{% endblock %}
 
 {% block content %}
 <section class="card cadastro-card">
-  <h2>{% if modo_admin %}Novo usuário{% else %}Criar nova conta{% endif %}</h2>
+  <h2>{% if modo_admin %}Novo usuário{% else %}Criar Nova Conta{% endif %}</h2>
 
   {% if erro %}
   <div class="alerta alerta-erro" role="alert">{{ erro }}</div>
   {% endif %}
 
-  <form action="{{ url_for('admin_novo_usuario') if modo_admin else url_for('register') }}" method="post" enctype="multipart/form-data">
+  <form action="{{ url_for('admin.novo_usuario') if modo_admin else url_for('auth.register') }}" method="post">
     <label for="nome">Nome completo</label>
     <input type="text" id="nome" name="nome" value="{{ campos.nome }}" minlength="2" maxlength="80"
            autocomplete="name" required>
 
-    <label for="email">Usuário / E-mail</label>
+    <label for="email">E-mail</label>
     <input type="email" id="email" name="email" value="{{ campos.email }}" maxlength="120"
            autocomplete="email" required>
+
+    <div class="form-linha">
+      <div>
+        <label for="idade">Idade</label>
+        <input type="number" id="idade" name="idade" min="1" max="120" value="{{ campos.idade }}" required>
+      </div>
+      <div>
+        <label for="sexo">Sexo</label>
+        <select id="sexo" name="sexo">
+          {% for valor, rotulo in sexos.items() %}
+          <option value="{{ valor }}" {% if campos.sexo == valor|string %}selected{% endif %}>{{ rotulo }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <label for="altura">Altura (m)</label>
+    <input type="number" id="altura" name="altura" step="any" min="0.5" placeholder="1.75" value="{{ campos.altura }}" required>
 
     {{ campo_senha('senha', 'senha', 'Senha', autocomplete='new-password', minlength=8, forca=True) }}
     <small class="dica-campo">Mínimo de 8 caracteres, com letras e números.</small>
 
     {{ campo_senha('confirmar_senha', 'confirmar_senha', 'Confirmar senha', autocomplete='new-password', minlength=8, confirma='senha') }}
 
-    {% if mostrar_funcao %}
-    <label for="funcao">Função</label>
-    <select id="funcao" name="funcao">
-      {% for chave, rotulo in funcoes.items() %}
-      <option value="{{ chave }}" {% if campos.funcao == chave %}selected{% endif %}>{{ rotulo }}</option>
+    {% if modo_admin %}
+    <label for="role">Perfil de acesso</label>
+    <select id="role" name="role">
+      {% for chave, rotulo in roles.items() %}
+      <option value="{{ chave }}" {% if campos.role == chave %}selected{% endif %}>{{ rotulo }}</option>
       {% endfor %}
     </select>
     {% endif %}
 
-    {{ campo_foto() }}
-
-    <button type="submit" class="btn btn-largo">{% if modo_admin %}Criar usuário{% else %}Cadastrar usuário{% endif %}</button>
+    <button type="submit" class="btn btn-largo">{% if modo_admin %}Criar usuário{% else %}Cadastrar{% endif %}</button>
   </form>
 
   {% if modo_admin %}
-  <p class="link-aux"><a href="{{ url_for('admin_dashboard') }}">Voltar ao painel</a></p>
+  <p class="link-aux"><a href="{{ url_for('admin.dashboard') }}">Voltar ao painel</a></p>
   {% else %}
-  <p class="link-aux">Já possui conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+  <p class="link-aux">Já possui uma conta? <a href="{{ url_for('auth.login') }}">Entrar</a></p>
   {% endif %}
 </section>
 {% endblock %}

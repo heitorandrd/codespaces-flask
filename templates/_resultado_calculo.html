@@ -1,0 +1,66 @@
+{# Resultado da calculadora pública (renderizado só na tela, nada é gravado no Firestore) #}
+<section class="card resultado">
+  <h2 class="titulo-imc">Índice de Massa Corporal (IMC)
+    <button type="button" class="help" data-alvo="exp-imc" aria-label="Explicação do IMC">?</button>
+  </h2>
+
+  <div class="explicacao" id="exp-imc" hidden>
+    O IMC é calculado dividindo o peso (kg) pela altura ao quadrado (m²): <strong>IMC = peso ÷ altura²</strong>.
+    A classificação segue as faixas da OMS: Magreza (&lt; 18,5), Normal (18,5 a 24,9), Sobrepeso (25 a 29,9) e Obesidade (≥ 30).
+    O peso ideal é estimado com IMC de 22: <strong>peso ideal = 22 × altura²</strong>.
+  </div>
+
+  <p class="dados">Peso: {{ resultado.peso_txt }} kg, Altura: {{ resultado.altura_cm }} cm, Sexo: {{ resultado.sexo_label }}, Idade: {{ resultado.idade }} anos</p>
+
+  <p class="valor-grande">{{ '%.2f'|format(resultado.imc) }}</p>
+  <span class="badge badge-{{ resultado.imc_classe }}">{{ resultado.imc_rotulo }}</span>
+
+  <p class="rotulo-pequeno">Peso ideal</p>
+  <p class="peso-ideal">{{ '%.2f'|format(resultado.peso_ideal) }} kg</p>
+
+  <div class="regua-wrap">
+    <div class="regua-pesos">
+      <span style="left: 17.5%;">{{ '%.1f'|format(resultado.lim1) }}kg</span>
+      <span style="left: 50%;">{{ '%.1f'|format(resultado.lim2) }}kg</span>
+      <span style="left: 75%;">{{ '%.1f'|format(resultado.lim3) }}kg</span>
+    </div>
+    <div class="regua">
+      <span class="seg seg-magreza" style="width: 17.5%;"></span>
+      <span class="seg seg-normal" style="width: 32.5%;"></span>
+      <span class="seg seg-sobrepeso" style="width: 25%;"></span>
+      <span class="seg seg-obesidade" style="width: 25%;"></span>
+      <span class="marcador" data-posicao="{{ resultado.posicao }}"></span>
+    </div>
+    <div class="regua-rotulos">
+      <span style="width: 17.5%;">Magreza</span>
+      <span style="width: 32.5%;">Normal</span>
+      <span style="width: 25%;">Sobrepeso</span>
+      <span style="width: 25%;">Obesidade</span>
+    </div>
+  </div>
+</section>
+
+<section class="card resultado">
+  <h2 class="titulo-imc">Percentual de gordura corporal (estimado)
+    <button type="button" class="help" data-alvo="exp-gordura" aria-label="Explicação do percentual de gordura">?</button>
+  </h2>
+
+  <div class="explicacao" id="exp-gordura" hidden>
+    Estimado pela fórmula de Deurenberg (1991):
+    <strong>%Gordura = 1,20 × IMC + 0,23 × Idade − 10,8 × Sexo − 5,4</strong>
+    (Sexo = 1 para homens, 0 para mulheres).
+  </div>
+
+  <p class="dados">Estimativa pela fórmula de Deurenberg, que considera o IMC, a idade e o sexo</p>
+
+  <p class="valor-grande">{{ '%.1f'|format(resultado.gordura) }}%</p>
+  <span class="badge badge-{{ resultado.gordura_classe }}">{{ resultado.gordura_rotulo }}</span>
+
+  <ul class="recomendacoes">
+    {% for item in resultado.recomendacoes %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <p class="nota">Este resultado aparece só nesta tela e não é guardado. <a href="{{ url_for('auth.register') }}">Crie uma conta</a> para registrar medições, fotos e metas e acompanhar a sua evolução.</p>
+</section>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Sobre - Portal Saúde &amp; Bem-Estar{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Sobre o Portal Saúde &amp; Bem-Estar</h2>
+  <p class="descricao"><strong>Nossa missão:</strong> democratizar o acompanhamento de saúde preventiva, composição corporal e metas pessoais com base científica.</p>
+  <p class="descricao">Uma ferramenta integral para monitorar seu progresso físico com precisão e segurança, por meio de ferramentas simples e acessíveis.</p>
+</section>
+
+<section class="card">
+  <h2>Recursos Oferecidos</h2>
+  <div class="recurso">
+    <div>
+      <h3>Cálculos Científicos (IMC &amp; Deurenberg)</h3>
+      <p>Obtenha métricas corporais confiáveis, baseadas em fórmulas validadas academicamente.</p>
+    </div>
+  </div>
+  <div class="recurso">
+    <div>
+      <h3>Histórico &amp; Metas Personalizadas</h3>
+      <p>Acompanhe a sua evolução ao longo do tempo e defina objetivos de saúde realistas e alcançáveis.</p>
+    </div>
+  </div>
+  <div class="recurso">
+    <div>
+      <h3>Evolução Fotográfica Cronológica</h3>
+      <p>Armazene e compare registros visuais das suas transformações, vinculados a cada medição.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Nossa Equipe</h2>
+  <div class="equipe">
+    {% for membro in equipe %}
+    <div class="membro">
+      <div class="avatar">{{ membro.nome[0]|upper }}</div>
+      <strong>{{ membro.nome }}</strong>
+      <span>{{ membro.papel }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Tecnologias</h2>
+  <div class="tags">
+    <span class="chip">Python / Flask</span>
+    <span class="chip">Firebase Firestore</span>
+    <span class="chip">Jinja2</span>
+    <span class="chip">Chart.js</span>
+  </div>
+</section>
+{% endblock %}

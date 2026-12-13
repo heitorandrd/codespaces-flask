@@ -1,25 +1,31 @@
+{# Menu dinâmico: muda conforme a sessão (visitante, usuário ou administrador) #}
+{% set pagina = request.endpoint or '' %}
 <header class="site-header">
   <div class="header-inner">
     <div class="header-esq">
-      <a class="brand" href="{{ url_for('index') }}">Portal Saúde &amp; Bem-Estar</a>
+      <a class="brand" href="{{ url_for('public.index') }}">Portal Saúde &amp; Bem-Estar</a>
       <nav>
-        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('public.index') }}" class="{{ 'ativo' if pagina == 'public.index' }}">Início</a>
+        <a href="{{ url_for('public.sobre') }}" class="{{ 'ativo' if pagina == 'public.sobre' }}">Sobre</a>
       </nav>
     </div>
 
     <nav class="header-centro">
-      <a href="{{ url_for('profile') }}">Perfil</a>
+      {% if usuario_logado %}
+      <a href="{{ url_for('user.dashboard') }}" class="{{ 'ativo' if pagina == 'user.dashboard' }}">Meu Painel</a>
+      <a href="{{ url_for('user.perfil') }}" class="{{ 'ativo' if pagina == 'user.perfil' }}">Perfil</a>
       {% if usuario_admin %}
-      <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+      <a href="{{ url_for('admin.dashboard') }}" class="{{ 'ativo' if pagina and pagina.startswith('admin.') }}">Admin</a>
+      {% endif %}
       {% endif %}
     </nav>
 
     <nav class="header-dir">
       {% if usuario_logado %}
-      <a class="nav-destaque" href="{{ url_for('logout') }}">Sair</a>
+      <a class="nav-destaque" href="{{ url_for('auth.logout') }}">Sair</a>
       {% else %}
-      <a href="{{ url_for('register') }}">Cadastrar</a>
-      <a class="nav-destaque" href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('auth.login') }}" class="{{ 'ativo' if pagina == 'auth.login' }}">Entrar</a>
+      <a class="nav-destaque" href="{{ url_for('auth.register') }}">Cadastrar</a>
       {% endif %}
     </nav>
   </div>
