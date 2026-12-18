@@ -23,8 +23,8 @@
         campo.type = mostrar ? 'text' : 'password';
         botao.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
         botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
-        botao.querySelector('.icone-olho').classList.toggle('oculto', mostrar);
-        botao.querySelector('.icone-olho-off').classList.toggle('oculto', !mostrar);
+        botao.querySelector('.icone-olho').classList.toggle('oculto', !mostrar);
+        botao.querySelector('.icone-olho-off').classList.toggle('oculto', mostrar);
         campo.focus();
       });
     });
