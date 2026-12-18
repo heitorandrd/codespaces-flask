@@ -13,3 +13,6 @@ serviceAccountKey.json
 # fotos enviadas pelos usuários (a pasta é mantida pelo .gitkeep)
 static/uploads/evolucao/*
 !static/uploads/evolucao/.gitkeep
+
+# base antiga em JSON (não faz parte do projeto)
+data/

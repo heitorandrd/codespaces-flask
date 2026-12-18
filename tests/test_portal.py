@@ -538,6 +538,42 @@ class TestAdmin(Base):
         self.assertEqual(auth_service.buscar_por_email('novo@x.com')['role'], 'admin')
 
 
+class TestSaudacao(Base):
+    def test_saudacao_por_horario_de_brasilia(self):
+        from datetime import datetime
+        from utils.formatacao import saudacao
+        self.assertEqual(saudacao(datetime(2026, 1, 1, 5)), 'Bom dia')
+        self.assertEqual(saudacao(datetime(2026, 1, 1, 12)), 'Boa tarde')
+        self.assertEqual(saudacao(datetime(2026, 1, 1, 18)), 'Boa noite')
+        self.assertEqual(saudacao(datetime(2026, 1, 1, 3)), 'Boa noite')
+
+    def test_header_do_visitante_nao_tem_saudacao(self):
+        html = self.cliente.get('/').get_data(as_text=True)
+        self.assertNotIn('class="saudacao"', html)
+
+    def test_bem_vindo_de_volta_so_na_primeira_pagina_depois_do_login(self):
+        self.cadastrar(nome='Ana Souza')
+        resposta = self.entrar()
+        self.assertIn('boas_vindas=1', resposta.headers.get('Set-Cookie', ''))
+        primeira = self.cliente.get('/dashboard').get_data(as_text=True)
+        self.assertIn('Bem-vindo de volta!', primeira)
+        self.assertIn('<strong>Ana</strong>', primeira)
+        segunda = self.cliente.get('/dashboard').get_data(as_text=True)
+        self.assertNotIn('Bem-vindo de volta!', segunda)
+        self.assertRegex(segunda, r'(Bom dia|Boa tarde|Boa noite),\s*<strong>Ana</strong>')
+
+    def test_admin_ve_saudacao_com_admin(self):
+        self.cliente.post('/login', data={'email': 'admin@portal.com', 'senha': 'Admin1234'})
+        html = self.cliente.get('/admin/dashboard').get_data(as_text=True)
+        self.assertIn('<strong>Admin</strong>', html)
+
+    def test_sessao_continua_so_com_os_quatro_campos(self):
+        self.cadastrar()
+        self.entrar()
+        with self.cliente.session_transaction() as sessao:
+            self.assertEqual(set(sessao), {'user_id', 'nome', 'email', 'role'})
+
+
 class TestFirebaseConfig(unittest.TestCase):
     def test_sem_credenciais_levanta_erro_amigavel(self):
         firebase_config.definir_cliente(None)

@@ -59,7 +59,18 @@ def injetar_contexto():
         'usuario_logado': 'user_id' in session,
         'usuario_admin': session.get('role') == 'admin',
         'usuario_nome': session.get('nome', ''),
+        'primeiro_nome': formatacao.primeiro_nome(session.get('nome', '')),
+        'saudacao': formatacao.saudacao(),
+        'boas_vindas': request.cookies.get('boas_vindas') == '1',
     }
+
+
+@app.after_request
+def limpar_boas_vindas(resposta):
+    """Apaga o cookie de boas-vindas depois que a página que o usou foi montada."""
+    if request.cookies.get('boas_vindas') and request.endpoint != 'static':
+        resposta.delete_cookie('boas_vindas')
+    return resposta
 
 
 app.add_template_filter(formatacao.data_br, 'data_br')

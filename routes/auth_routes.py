@@ -18,7 +18,10 @@ def login():
         usuario, erro = auth_service.autenticar(email, request.form.get('senha', ''))
         if usuario:
             auth_service.iniciar_sessao(usuario)
-            return redirect(url_for('user.dashboard'))
+            resposta = redirect(url_for('user.dashboard'))
+            # cookie de uso único (60 s): o header mostra "Bem-vindo de volta!" uma vez; a sessão não muda
+            resposta.set_cookie('boas_vindas', '1', max_age=60, httponly=True, samesite='Lax')
+            return resposta
     return render_template('login.html', email=email, erro=erro)
 
 

@@ -199,3 +199,40 @@
   iniciarConfirmacoes();
   iniciarBusca();
 })();
+
+/* Animações: avisos somem sozinhos e blocos .revelar aparecem ao entrar na tela */
+(function () {
+  'use strict';
+
+  function iniciarAvisos() {
+    document.querySelectorAll('.alerta-ok').forEach(function (aviso) {
+      setTimeout(function () {
+        aviso.classList.add('some');
+        setTimeout(function () { aviso.remove(); }, 600);
+      }, 6000);
+    });
+  }
+
+  function iniciarRevelar() {
+    var itens = document.querySelectorAll('.revelar');
+    if (!itens.length || !('IntersectionObserver' in window)) { return; }
+    document.documentElement.classList.add('js-anima');
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    itens.forEach(function (item, i) {
+      item.style.setProperty('--atraso', (i % 3) * 0.12 + 's');
+      observador.observe(item);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    iniciarAvisos();
+    iniciarRevelar();
+  });
+})();

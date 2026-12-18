@@ -22,6 +22,10 @@
 
     <nav class="header-dir">
       {% if usuario_logado %}
+      <span class="saudacao" title="{{ usuario_nome }}">
+        {% if boas_vindas %}Bem-vindo de volta!{% else %}{{ saudacao }},{% endif %}
+        <strong>{{ 'Admin' if usuario_admin else primeiro_nome }}</strong>
+      </span>
       <a class="nav-destaque" href="{{ url_for('auth.logout') }}">Sair</a>
       {% else %}
       <a href="{{ url_for('auth.login') }}" class="{{ 'ativo' if pagina == 'auth.login' }}">Entrar</a>

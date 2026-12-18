@@ -2,21 +2,24 @@
 
 {% block title %}Início - Portal Saúde &amp; Bem-Estar{% endblock %}
 
-{% block content %}
-<section class="hero">
-  <div class="hero-texto">
+{% block hero %}
+<section class="hero-home">
+  <div class="hero-conteudo">
     <h1>Acompanhe sua saúde e evolução corporal</h1>
     <p>Ferramentas simples para monitorar seu bem-estar: IMC, percentual de gordura, metas e fotos da sua evolução.</p>
   </div>
-  <img class="hero-img" src="{{ url_for('static', filename='617.jpg') }}" alt="Plano alimentar com frutas e legumes">
 </section>
+{% endblock %}
 
-<section class="card" id="calculadora">
-  <h2>Calculadora Rápida</h2>
+{% block container_extra %}container-home{% endblock %}
+
+{% block content %}
+<section class="card calc-card" id="calculadora">
+  <h2 class="calc-titulo">Calculadora Rápida</h2>
   <p class="descricao">Calcule seu IMC e seu percentual de gordura em segundos. O resultado aparece na tela e não é guardado.</p>
 
-  <form action="{{ url_for('public.calcular') }}#resultado" method="post">
-    <div class="form-linha">
+  <form class="calc-form" action="{{ url_for('public.calcular') }}#resultado" method="post">
+    <div class="calc-campos">
       <div>
         <label for="peso">Peso (kg)</label>
         <input type="number" id="peso" name="peso" step="any" min="20" max="500" placeholder="70" value="{{ campos.peso }}" required>
@@ -25,8 +28,6 @@
         <label for="altura">Altura (m)</label>
         <input type="number" id="altura" name="altura" step="any" min="0.5" placeholder="1.75" value="{{ campos.altura }}" required>
       </div>
-    </div>
-    <div class="form-linha">
       <div>
         <label for="idade">Idade</label>
         <input type="number" id="idade" name="idade" min="1" max="120" placeholder="30" value="{{ campos.idade }}" required>
@@ -40,7 +41,7 @@
         </select>
       </div>
     </div>
-    <button type="submit" class="btn btn-largo">Calcular IMC e Gordura</button>
+    <button type="submit" class="btn btn-calc">Calcular IMC e Gordura</button>
   </form>
 </section>
 
@@ -53,9 +54,10 @@
   {% endif %}
 </div>
 
-<section class="card">
-  <h2>O que você encontra no portal</h2>
-  <div class="recurso">
+<section class="recursos-home">
+  <h2 class="recursos-titulo">O que você encontra no portal</h2>
+  <div class="recursos-grid">
+  <div class="recurso revelar">
     <div class="recurso-icone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 9.5a4.5 4.5 0 0 1 9 0"/><path d="M12 9.5l2-2.5"/></svg>
     </div>
@@ -64,7 +66,7 @@
       <p>IMC com a classificação da OMS, peso ideal e percentual de gordura pela fórmula de Deurenberg.</p>
     </div>
   </div>
-  <div class="recurso">
+  <div class="recurso revelar">
     <div class="recurso-icone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
     </div>
@@ -73,7 +75,7 @@
       <p>Registre medições diárias, semanais, quinzenais ou mensais e compare a sua evolução com os objetivos que você definiu.</p>
     </div>
   </div>
-  <div class="recurso">
+  <div class="recurso revelar">
     <div class="recurso-icone">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     </div>
@@ -81,6 +83,7 @@
       <h3>Evolução Fotográfica</h3>
       <p>Guarde uma foto em cada medição e veja a sua transformação em uma linha do tempo, junto com peso, IMC e % de gordura.</p>
     </div>
+  </div>
   </div>
   {% if not usuario_logado %}
   <div class="acoes-linha">
