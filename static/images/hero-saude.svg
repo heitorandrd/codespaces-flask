@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Pessoas acompanhando saúde e bem-estar</title>
+  <desc id="descricao">Ilustração de duas pessoas praticando atividade física com um painel de evolução.</desc>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#dff3eb"/>
+      <stop offset="1" stop-color="#99d3bd"/>
+    </linearGradient>
+    <linearGradient id="camisa" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2c9477"/>
+      <stop offset="1" stop-color="#195b49"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0c3f34" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="700" rx="52" fill="url(#fundo)"/>
+  <circle cx="884" cy="126" r="78" fill="#fff" opacity=".28"/>
+  <circle cx="102" cy="590" r="146" fill="#fff" opacity=".18"/>
+  <path d="M0 535C205 455 339 526 492 487c182-46 320-5 508 83v130H0Z" fill="#84c6ad" opacity=".55"/>
+
+  <g filter="url(#sombra)">
+    <rect x="88" y="89" width="485" height="446" rx="34" fill="#fff"/>
+    <rect x="88" y="89" width="485" height="78" rx="34" fill="#edf7f3"/>
+    <circle cx="126" cy="128" r="10" fill="#e56c5c"/>
+    <circle cx="154" cy="128" r="10" fill="#f2c45c"/>
+    <circle cx="182" cy="128" r="10" fill="#69b98d"/>
+    <text x="226" y="136" fill="#195b49" font-family="Arial,sans-serif" font-size="26" font-weight="700">Evolução semanal</text>
+    <rect x="126" y="205" width="160" height="88" rx="22" fill="#e7f4ef"/>
+    <text x="148" y="241" fill="#497064" font-family="Arial,sans-serif" font-size="17">Peso atual</text>
+    <text x="148" y="278" fill="#195b49" font-family="Arial,sans-serif" font-size="34" font-weight="700">72,4 kg</text>
+    <rect x="310" y="205" width="224" height="88" rx="22" fill="#fff4d9"/>
+    <text x="334" y="241" fill="#80652e" font-family="Arial,sans-serif" font-size="17">Meta mensal</text>
+    <text x="334" y="278" fill="#b08022" font-family="Arial,sans-serif" font-size="34" font-weight="700">-2,5 kg</text>
+    <path d="M126 457C181 412 228 429 270 377c42-52 90-17 132-70 48-60 76-21 132-72" fill="none" stroke="#2c9477" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="126" cy="457" r="12" fill="#2c9477"/>
+    <circle cx="270" cy="377" r="12" fill="#2c9477"/>
+    <circle cx="402" cy="307" r="12" fill="#2c9477"/>
+    <circle cx="534" cy="235" r="12" fill="#2c9477"/>
+  </g>
+
+  <g transform="translate(605 137)">
+    <circle cx="205" cy="94" r="71" fill="#efb78f"/>
+    <path d="M139 87c7-76 119-103 153-24-45-15-97-13-153 24Z" fill="#3d2a24"/>
+    <path d="M154 80c-31 21-45 74-25 105 21-39 44-59 80-67Z" fill="#3d2a24"/>
+    <path d="M113 226c43-67 160-71 210 7l54 230H68Z" fill="url(#camisa)"/>
+    <path d="M143 211c22 40 54 54 81 54 35 0 66-20 83-55l31 34c-31 63-73 82-115 82-46 0-88-25-111-83Z" fill="#efb78f"/>
+    <path d="M93 333c-46 38-82 74-114 111" fill="none" stroke="#efb78f" stroke-width="48" stroke-linecap="round"/>
+    <path d="M329 330c50 25 91 57 133 98" fill="none" stroke="#efb78f" stroke-width="48" stroke-linecap="round"/>
+    <path d="M139 456c-13 57-36 108-63 153" fill="none" stroke="#2d3d47" stroke-width="62" stroke-linecap="round"/>
+    <path d="M296 455c11 59 34 109 66 154" fill="none" stroke="#2d3d47" stroke-width="62" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(636 455)">
+    <rect width="314" height="156" rx="28" fill="#fff" opacity=".96"/>
+    <circle cx="51" cy="78" r="28" fill="#dff3eb"/>
+    <path d="m38 80 9 9 18-24" fill="none" stroke="#2c9477" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="96" y="69" fill="#497064" font-family="Arial,sans-serif" font-size="18">Meta alcançada</text>
+    <text x="96" y="106" fill="#195b49" font-family="Arial,sans-serif" font-size="30" font-weight="700">Continue assim!</text>
+  </g>
+</svg>

@@ -2,50 +2,105 @@
 
 {% block title %}Sobre - Portal Saúde &amp; Bem-Estar{% endblock %}
 
+{% block container_extra %}container-sobre{% endblock %}
+
+{% block hero %}
+<section class="hero-sobre">
+  <div class="hero-sobre-conteudo">
+    <span class="hero-etiqueta">Conheça o projeto</span>
+    <h1>Saúde preventiva, evolução real e decisões conscientes</h1>
+    <p>Um portal feito para transformar dados corporais em hábitos possíveis, com uma experiência simples, acolhedora e baseada em ciência.</p>
+    <a class="btn btn-hero" href="{{ url_for('public.index') }}#calculadora">Experimentar a calculadora</a>
+  </div>
+  <div class="sobre-ilustracao" aria-hidden="true">
+    <div class="sobre-orbita sobre-orbita-um"></div>
+    <div class="sobre-orbita sobre-orbita-dois"></div>
+    <div class="sobre-icone-central">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/><path d="M7 12h3l1.5-3 2 6 1.5-3H17"/></svg>
+    </div>
+    <div class="sobre-card-flutuante sobre-card-um">
+      <span class="sobre-card-icone">✓</span>
+      <div><strong>Dados claros</strong><small>Resultados fáceis de entender</small></div>
+    </div>
+    <div class="sobre-card-flutuante sobre-card-dois">
+      <span class="sobre-card-icone">↗</span>
+      <div><strong>Progresso real</strong><small>Metas que acompanham você</small></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
 {% block content %}
-<section class="card">
-  <h2>Sobre o Portal Saúde &amp; Bem-Estar</h2>
-  <p class="descricao"><strong>Nossa missão:</strong> democratizar o acompanhamento de saúde preventiva, composição corporal e metas pessoais com base científica.</p>
-  <p class="descricao">Uma ferramenta integral para monitorar seu progresso físico com precisão e segurança, por meio de ferramentas simples e acessíveis.</p>
+<section class="sobre-missao revelar">
+  <div>
+    <span class="secao-etiqueta">Nossa missão</span>
+    <h2>Mais clareza para cuidar de você</h2>
+  </div>
+  <p>Democratizar o acompanhamento de saúde preventiva, composição corporal e metas pessoais com base científica. O portal reúne cálculos, histórico e registros visuais em uma experiência simples e segura.</p>
 </section>
 
-<section class="card">
-  <h2>Recursos Oferecidos</h2>
-  <div class="recurso">
-    <div>
-      <h3>Cálculos Científicos (IMC &amp; Deurenberg)</h3>
-      <p>Obtenha métricas corporais confiáveis, baseadas em fórmulas validadas academicamente.</p>
-    </div>
+<section class="sobre-recursos">
+  <div class="sobre-secao-titulo">
+    <span class="secao-etiqueta">O que oferecemos</span>
+    <h2>Recursos feitos para acompanhar sua jornada</h2>
   </div>
-  <div class="recurso">
-    <div>
-      <h3>Histórico &amp; Metas Personalizadas</h3>
-      <p>Acompanhe a sua evolução ao longo do tempo e defina objetivos de saúde realistas e alcançáveis.</p>
-    </div>
-  </div>
-  <div class="recurso">
-    <div>
-      <h3>Evolução Fotográfica Cronológica</h3>
-      <p>Armazene e compare registros visuais das suas transformações, vinculados a cada medição.</p>
-    </div>
+  <div class="sobre-recursos-grid">
+    <article class="sobre-recurso revelar">
+      <div class="sobre-recurso-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19V2"/><path d="M2 19h22"/></svg>
+      </div>
+      <h3>Cálculos científicos</h3>
+      <p>IMC, peso ideal e percentual de gordura com fórmulas reconhecidas e resultados claros.</p>
+    </article>
+    <article class="sobre-recurso revelar">
+      <div class="sobre-recurso-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      </div>
+      <h3>Metas personalizadas</h3>
+      <p>Defina objetivos realistas e acompanhe sua evolução em períodos que fazem sentido para você.</p>
+    </article>
+    <article class="sobre-recurso revelar">
+      <div class="sobre-recurso-icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <h3>Evolução fotográfica</h3>
+      <p>Associe registros visuais às suas medições e veja a transformação acontecer ao longo do tempo.</p>
+    </article>
   </div>
 </section>
 
-<section class="card">
-  <h2>Nossa Equipe</h2>
-  <div class="equipe">
+<section class="sobre-equipe">
+  <div class="sobre-secao-titulo">
+    <span class="secao-etiqueta">Quem faz acontecer</span>
+    <h2>Nossa equipe</h2>
+    <p>Estudantes unidos por uma ideia: tornar o cuidado com a saúde mais acessível.</p>
+  </div>
+  <div class="equipe equipe-sobre">
     {% for membro in equipe %}
-    <div class="membro">
-      <div class="avatar">{{ membro.nome[0]|upper }}</div>
+    <article class="membro membro-sobre revelar">
+      <div class="retrato retrato-{{ loop.index }}">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="currentColor" opacity=".18"/>
+          <circle cx="60" cy="49" r="26" fill="#f1b18b"/>
+          <path class="cabelo" d="M35 48c2-27 43-38 52-8-13-7-23-5-31-1-7 4-14 8-21 9Z"/>
+          <path d="M27 112c4-30 19-43 33-43s30 13 33 43Z" fill="#fff" opacity=".9"/>
+          <circle cx="51" cy="50" r="2" fill="#342924"/>
+          <circle cx="69" cy="50" r="2" fill="#342924"/>
+          <path d="M53 62c4 3 10 3 14 0" fill="none" stroke="#a05d43" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
       <strong>{{ membro.nome }}</strong>
       <span>{{ membro.papel }}</span>
-    </div>
+    </article>
     {% endfor %}
   </div>
 </section>
 
-<section class="card">
-  <h2>Tecnologias</h2>
+<section class="sobre-tecnologias">
+  <div>
+    <span class="secao-etiqueta">Tecnologia</span>
+    <h2>Construído com ferramentas modernas</h2>
+  </div>
   <div class="tags">
     <span class="chip">Python / Flask</span>
     <span class="chip">Firebase Firestore</span>

@@ -5,8 +5,25 @@
 {% block hero %}
 <section class="hero-home">
   <div class="hero-conteudo">
+    <span class="hero-etiqueta">Saúde em movimento</span>
     <h1>Acompanhe sua saúde e evolução corporal</h1>
     <p>Ferramentas simples para monitorar seu bem-estar: IMC, percentual de gordura, metas e fotos da sua evolução.</p>
+    <div class="hero-destaques" aria-label="Principais recursos">
+      <span>IMC &amp; gordura</span>
+      <span>Metas pessoais</span>
+      <span>Evolução visual</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="{{ url_for('static', filename='images/hero-saude.svg') }}" alt="Ilustração de uma pessoa acompanhando sua evolução de saúde">
+    <div class="hero-flutuante hero-flutuante-um">
+      <strong>+ 12%</strong>
+      <span>constância</span>
+    </div>
+    <div class="hero-flutuante hero-flutuante-dois">
+      <strong>Meta ativa</strong>
+      <span>Você está no caminho certo</span>
+    </div>
   </div>
 </section>
 {% endblock %}
